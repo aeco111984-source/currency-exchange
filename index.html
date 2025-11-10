@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currency Converter — Transparent, All-In Rates</title>
+  <meta name="description" content="Convert currencies with interbank vs provider rates, real all-in outcomes, and clear fee disclosure. Shareable results." />
+  <link rel="preconnect" href="https://example-rate-provider.test" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0a3d91" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">🌐 Prime Exchange</div>
+    <p class="strap">Transparent consumer currency exchange — no hype, just the truth</p>
+  </header>
+
+  <main class="container">
+    <!-- XE-grade Converter -->
+    <section class="card converter" aria-labelledby="title">
+      <h1 id="title" class="page-title">EUR to USD — Convert Euros to US Dollars</h1>
+
+      <!-- Dominant Output -->
+      <h2 id="headline" class="headline" aria-live="polite">100 EUR = — USD</h2>
+
+      <!-- Inputs -->
+      <div class="grid grid-2 gap">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" inputmode="decimal" value="100" min="0" step="0.01" />
+        </div>
+        <div class="field">
+          <label class="mini">From</label>
+          <select id="from" aria-label="From currency">
+            <option value="EUR" selected>🇪🇺 EUR — Euro</option>
+            <option value="USD">🇺🇸 USD — US Dollar</option>
+            <option value="GBP">🇬🇧 GBP — British Pound</option>
+            <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+            <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mini">To</label>
+          <select id="to" aria-label="To currency">
+            <option value="USD" selected>🇺🇸 USD — US Dollar</option>
+            <option value="EUR">🇪🇺 EUR — Euro</option>
+            <option value="GBP">🇬🇧 GBP — British Pound</option>
+            <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+            <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mini">&nbsp;</label>
+          <button id="swap" class="btn-secondary" aria-label="Swap currencies">⇄ Swap</button>
+        </div>
+      </div>
+
+      <button id="convert" class="btn-primary">Convert</button>
+
+      <!-- Reciprocal lines + trust surface -->
+      <div class="results">
+        <p id="lineA" class="subrate">1 EUR = — USD</p>
+        <p id="lineB" class="subrate">1 USD = — EUR</p>
+
+        <div class="trust grid grid-3">
+          <div class="chip">Interbank: <strong id="interbank">—</strong></div>
+          <div class="chip">Broker: <strong id="broker">—</strong></div>
+          <div class="chip">Spread: <strong id="spread">—</strong></div>
+        </div>
+
+        <p class="timestamp">
+          <span class="badge">Rate type: Interbank (mid)</span> •
+          Updated <span id="time">—:—:—</span> GMT •
+          Source: Prime Interbank (mock)
+        </p>
+      </div>
+    </section>
+
+    <!-- Effective All-In Comparison -->
+    <section class="card providers" aria-labelledby="compare-title">
+      <h3 id="compare-title">Compare Money Transfer Providers (All-In)</h3>
+      <p class="note">Ranked by <strong>amount received</strong> after fees for this corridor.</p>
+
+      <div class="table" role="table" aria-label="Provider comparison">
+        <div class="row header" role="row">
+          <span role="columnheader">Provider</span>
+          <span role="columnheader">Rate</span>
+          <span role="columnheader">Fee</span>
+          <span role="columnheader">Total Received</span>
+          <span role="columnheader">ETA</span>
+        </div>
+
+        <!-- Rows (populated by JS) -->
+        <div id="wise" class="row" role="row"><span>Wise</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="western" class="row" role="row"><span>Western Union</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="moneygram" class="row" role="row"><span>MoneyGram</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="revolut" class="row" role="row"><span>Revolut</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="remitly" class="row" role="row"><span>Remitly</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="xoom" class="row" role="row"><span>Xoom (PayPal)</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="ofx" class="row" role="row"><span>OFX</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="worldremit" class="row" role="row"><span>WorldRemit</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="currencyfair" class="row" role="row"><span>CurrencyFair</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="skrill" class="row" role="row"><span>Skrill</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="paysend" class="row" role="row"><span>PaySend</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="instarem" class="row" role="row"><span>InstaReM</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+        <div id="remit2india" class="row" role="row"><span>Remit2India</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+      </div>
+
+      <p class="note">“Total received” = amount × provider rate − fee • This is a demo model; swap in live quotes later.</p>
+    </section>
+
+    <!-- Footer / Legal -->
+    <section class="disclaimer">
+      Rates are indicative and for information only. Not a trading platform. Fees and arrival times vary by provider and corridor.
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2025 Prime Exchange • Built for clarity, speed, and transparency
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
